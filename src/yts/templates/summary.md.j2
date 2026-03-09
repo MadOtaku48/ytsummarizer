@@ -1,0 +1,33 @@
+# {{ metadata.title }}
+
+> **채널**: {{ metadata.channel }} | **게시일**: {{ upload_date }} | **길이**: {{ duration }}
+> **원본**: [유튜브 링크]({{ metadata.url }})
+
+## TL;DR
+
+{{ summary.tldr }}
+
+## 목차
+{% for section in summary.sections %}
+- [{{ section.title }}](#{{ section.title | lower | replace(' ', '-') | replace('/', '-') }})
+{%- endfor %}
+
+{% for section in summary.sections %}
+---
+
+## {{ section.title }} [▶ {{ section.start_time | timestamp }}](https://youtu.be/{{ metadata.video_id }}?t={{ section.start_time }})
+{% if images and images[loop.index0] %}
+![{{ section.caption if section.caption else section.title }}](images/section_{{ '%02d' | format(loop.index) }}.webp)
+*{{ section.caption if section.caption else '' }}*
+{% endif %}
+{{ section.summary }}
+
+**핵심 포인트:**
+{% for kp in section.key_points %}
+- {{ kp.text }} [▶ {{ kp.timestamp | timestamp }}](https://youtu.be/{{ metadata.video_id }}?t={{ kp.timestamp }})
+{%- endfor %}
+
+{% endfor %}
+---
+
+*Tags: {{ summary.tags | join(', ') }}*

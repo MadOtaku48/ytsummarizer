@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ metadata.title }}</title>
+<style>
+  :root { --bg: #1a1a2e; --surface: #16213e; --card: #1e2d4a; --text: #e0e0e0; --muted: #a0a0b0; --accent: #4fc3f7; --accent2: #81c784; --border: #2a3a5c; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; }
+  .container { max-width: 860px; margin: 0 auto; padding: 2rem 1.5rem; }
+  h1 { font-size: 1.8rem; font-weight: 700; margin-bottom: 0.5rem; color: #fff; }
+  .meta { color: var(--muted); font-size: 0.9rem; margin-bottom: 2rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border); }
+  .meta a { color: var(--accent); text-decoration: none; }
+  .meta a:hover { text-decoration: underline; }
+  .tldr { background: var(--surface); border-left: 4px solid var(--accent); padding: 1.2rem 1.5rem; margin-bottom: 2rem; border-radius: 0 8px 8px 0; }
+  .tldr h2 { font-size: 1.1rem; color: var(--accent); margin-bottom: 0.5rem; }
+  .toc { background: var(--surface); padding: 1.2rem 1.5rem; border-radius: 8px; margin-bottom: 2rem; }
+  .toc h2 { font-size: 1rem; color: var(--muted); margin-bottom: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; }
+  .toc ol { padding-left: 1.5rem; }
+  .toc li { margin-bottom: 0.4rem; }
+  .toc a { color: var(--accent); text-decoration: none; font-size: 0.95rem; }
+  .toc a:hover { text-decoration: underline; }
+  .section { background: var(--card); border-radius: 12px; padding: 1.5rem; margin-bottom: 1.5rem; border: 1px solid var(--border); }
+  .section h2 { font-size: 1.3rem; margin-bottom: 0.3rem; color: #fff; }
+  .section h2 a { color: var(--accent); text-decoration: none; font-size: 0.85rem; margin-left: 0.5rem; }
+  .section h2 a:hover { text-decoration: underline; }
+  .section-img { width: 100%; border-radius: 8px; margin: 1rem 0; }
+  .section-caption { color: var(--muted); font-size: 0.85rem; font-style: italic; margin: -0.5rem 0 1rem 0; }
+  .section p { margin-bottom: 1rem; }
+  .key-points { list-style: none; padding: 0; }
+  .key-points li { padding: 0.4rem 0 0.4rem 1.2rem; position: relative; font-size: 0.95rem; }
+  .key-points li::before { content: "▸"; position: absolute; left: 0; color: var(--accent2); }
+  .key-points a { color: var(--accent); text-decoration: none; font-size: 0.8rem; margin-left: 0.3rem; }
+  .tags { color: var(--muted); font-size: 0.85rem; margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--border); }
+  .tag { display: inline-block; background: var(--surface); padding: 0.2rem 0.6rem; border-radius: 4px; margin: 0.2rem; font-size: 0.8rem; }
+  @media (max-width: 640px) { .container { padding: 1rem; } h1 { font-size: 1.4rem; } .section { padding: 1rem; } }
+</style>
+</head>
+<body>
+<div class="container">
+
+<h1>{{ metadata.title }}</h1>
+<div class="meta">
+  <strong>{{ metadata.channel }}</strong> &middot; {{ upload_date }} &middot; {{ duration }}<br>
+  <a href="{{ metadata.url }}" target="_blank">YouTube에서 보기 ↗</a>
+</div>
+
+<div class="tldr">
+  <h2>TL;DR</h2>
+  <p>{{ summary.tldr }}</p>
+</div>
+
+<div class="toc">
+  <h2>목차</h2>
+  <ol>
+  {% for section in summary.sections %}
+    <li><a href="#section-{{ loop.index }}">{{ section.title }}</a></li>
+  {% endfor %}
+  </ol>
+</div>
+
+{% for section in summary.sections %}
+<div class="section" id="section-{{ loop.index }}">
+  <h2>{{ section.title }}
+    <a href="https://youtu.be/{{ metadata.video_id }}?t={{ section.start_time }}" target="_blank">▶ {{ section.start_time | timestamp }}</a>
+  </h2>
+  {% if images and images[loop.index0] %}
+  <img class="section-img" src="images/section_{{ '%02d' | format(loop.index) }}.webp" alt="{{ section.caption or section.title }}" loading="lazy">
+  {% if section.caption %}<p class="section-caption">{{ section.caption }}</p>{% endif %}
+  {% endif %}
+  <p>{{ section.summary }}</p>
+  <ul class="key-points">
+  {% for kp in section.key_points %}
+    <li>{{ kp.text }} <a href="https://youtu.be/{{ metadata.video_id }}?t={{ kp.timestamp }}" target="_blank">▶ {{ kp.timestamp | timestamp }}</a></li>
+  {% endfor %}
+  </ul>
+</div>
+{% endfor %}
+
+<div class="tags">
+  {% for tag in summary.tags %}<span class="tag">{{ tag }}</span>{% endfor %}
+</div>
+
+</div>
+</body>
+</html>

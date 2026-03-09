@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ytsummarizer"
+version = "0.1.0"
+description = "YouTube video summarizer — generates structured markdown from any YouTube video"
+requires-python = ">=3.11"
+dependencies = [
+    "anthropic>=0.40.0",
+    "yt-dlp>=2024.0",
+    "Pillow>=10.0",
+    "Jinja2>=3.1",
+    "typer>=0.12",
+    "pydantic-settings>=2.0",
+    "python-dotenv>=1.0",
+]
+
+[project.optional-dependencies]
+stt = [
+    "mlx-audio>=0.1",
+]
+blur = [
+    "opencv-python-headless>=4.9",
+]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.4",
+]
+
+[project.scripts]
+yts = "yts.cli:app"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
