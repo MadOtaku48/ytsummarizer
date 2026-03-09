@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Head of Claude Code: What happens after coding is solved | Boris Cherny</title>
+<style>
+  :root { --bg: #1a1a2e; --surface: #16213e; --card: #1e2d4a; --text: #e0e0e0; --muted: #a0a0b0; --accent: #4fc3f7; --accent2: #81c784; --border: #2a3a5c; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; }
+  .container { max-width: 860px; margin: 0 auto; padding: 2rem 1.5rem; }
+  h1 { font-size: 1.8rem; font-weight: 700; margin-bottom: 0.5rem; color: #fff; }
+  .meta { color: var(--muted); font-size: 0.9rem; margin-bottom: 2rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border); }
+  .meta a { color: var(--accent); text-decoration: none; }
+  .meta a:hover { text-decoration: underline; }
+  .tldr { background: var(--surface); border-left: 4px solid var(--accent); padding: 1.2rem 1.5rem; margin-bottom: 2rem; border-radius: 0 8px 8px 0; }
+  .tldr h2 { font-size: 1.1rem; color: var(--accent); margin-bottom: 0.5rem; }
+  .toc { background: var(--surface); padding: 1.2rem 1.5rem; border-radius: 8px; margin-bottom: 2rem; }
+  .toc h2 { font-size: 1rem; color: var(--muted); margin-bottom: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; }
+  .toc ol { padding-left: 1.5rem; }
+  .toc li { margin-bottom: 0.4rem; }
+  .toc a { color: var(--accent); text-decoration: none; font-size: 0.95rem; }
+  .toc a:hover { text-decoration: underline; }
+  .section { background: var(--card); border-radius: 12px; padding: 1.5rem; margin-bottom: 1.5rem; border: 1px solid var(--border); }
+  .section h2 { font-size: 1.3rem; margin-bottom: 0.3rem; color: #fff; }
+  .section h2 a { color: var(--accent); text-decoration: none; font-size: 0.85rem; margin-left: 0.5rem; }
+  .section h2 a:hover { text-decoration: underline; }
+  .section-img { width: 100%; border-radius: 8px; margin: 1rem 0; }
+  .section-caption { color: var(--muted); font-size: 0.85rem; font-style: italic; margin: -0.5rem 0 1rem 0; }
+  .section p { margin-bottom: 1rem; }
+  .key-points { list-style: none; padding: 0; }
+  .key-points li { padding: 0.4rem 0 0.4rem 1.2rem; position: relative; font-size: 0.95rem; }
+  .key-points li::before { content: "▸"; position: absolute; left: 0; color: var(--accent2); }
+  .key-points a { color: var(--accent); text-decoration: none; font-size: 0.8rem; margin-left: 0.3rem; }
+  .tags { color: var(--muted); font-size: 0.85rem; margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--border); }
+  .tag { display: inline-block; background: var(--surface); padding: 0.2rem 0.6rem; border-radius: 4px; margin: 0.2rem; font-size: 0.8rem; }
+  @media (max-width: 640px) { .container { padding: 1rem; } h1 { font-size: 1.4rem; } .section { padding: 1rem; } }
+</style>
+</head>
+<body>
+<div class="container">
+
+<h1>Head of Claude Code: What happens after coding is solved | Boris Cherny</h1>
+<div class="meta">
+  <strong>Lenny's Podcast</strong> &middot; 2026-02-19 &middot; 1:27:45<br>
+  <a href="https://www.youtube.com/watch?v=We7BZVKbCVw" target="_blank">YouTube에서 보기 ↗</a>
+</div>
+
+<div class="tldr">
+  <h2>TL;DR</h2>
+  <p>Boris Churney, Claude Code의 책임자가 AI 코딩 에이전트의 혁명적 변화를 논의했습니다. Claude Code는 출시 1년 만에 GitHub 커밋의 4%를 차지하며, 엔지니어링 생산성을 200% 향상시켰습니다. Boris는 100% AI로 코딩하며, 터미널 기반으로 시작된 Claude Code가 어떻게 Co-work로 확장되어 비기술직까지 포괄하게 되었는지 설명했습니다. AI는 단순히 코드 작성을 넘어 아이디어 제안과 장기간 자율 실행이 가능한 에이전트로 발전하고 있으며, 향후 소프트웨어 엔지니어링 직무는 '빌더'로 통합될 것으로 예상된다고 전망했습니다. Anthropic의 안전성 중심 접근법과 단계별 출시 전략을 통해 AI 도구의 책임감 있는 개발을 추진하고 있습니다.</p>
+</div>
+
+<div class="toc">
+  <h2>목차</h2>
+  <ol>
+  
+    <li><a href="#section-1">Claude Code가 GitHub 커밋 4%를 차지하기까지 - AI 코딩의 급속한 성장</a></li>
+  
+    <li><a href="#section-2">Cursor를 떠나 Anthropic으로 돌아온 이유 - 미션의 중요성</a></li>
+  
+    <li><a href="#section-3">터미널에서 시작된 Claude Code의 놀라운 여정</a></li>
+  
+    <li><a href="#section-4">지수적 성장과 사용자 피드백 중심의 제품 개발</a></li>
+  
+    <li><a href="#section-5">AI가 아이디어를 제안하고 장기간 자율 실행하는 시대로</a></li>
+  
+    <li><a href="#section-6">프로덕트 매니저들이 걱정해야 할 이유 - 역할 변화의 시대</a></li>
+  
+    <li><a href="#section-7">일자리 변화와 새로운 직무의 등장</a></li>
+  
+    <li><a href="#section-8">AI 제품 구축을 위한 핵심 원칙들</a></li>
+  
+    <li><a href="#section-9">Claude Code 최적 활용법과 실전 팁</a></li>
+  
+    <li><a href="#section-10">Anthropic의 안전성 접근법과 미래 비전</a></li>
+  
+    <li><a href="#section-11">Co-work의 10일 개발 신화와 제품 철학</a></li>
+  
+    <li><a href="#section-12">Ukraine 출신 동지애와 Post-AGI 꿈 - 미소 만들기</a></li>
+  
+    <li><a href="#section-13">라이트닝 라운드 - 책 추천부터 인생 철학까지</a></li>
+  
+  </ol>
+</div>
+
+
+<div class="section" id="section-1">
+  <h2>Claude Code가 GitHub 커밋 4%를 차지하기까지 - AI 코딩의 급속한 성장
+    <a href="https://youtu.be/We7BZVKbCVw?t=0" target="_blank">▶ 0:00</a>
+  </h2>
+  
+  <img class="section-img" src="images/section_01.webp" alt="Claude Code가 GitHub 커밋 4%를 차지한다는 보고서 내용" loading="lazy">
+  <p class="section-caption">Claude Code가 GitHub 커밋 4%를 차지한다는 보고서 내용</p>
+  
+  <p>Boris는 100% AI로 코딩하며 매일 10-30개의 PR을 작성한다고 밝혔습니다. 최신 보고서에 따르면 Claude Code는 GitHub 커밋의 4%를 차지하며, 연말까지 20%에 달할 것으로 예상됩니다. Spotify 같은 기업의 최고 개발자들이 12월부터 한 줄의 코드도 직접 작성하지 않는 등, AI가 소프트웨어 개발을 완전히 변화시키고 있습니다. Boris는 코딩이 더 이상 세부사항을 다루지 않아도 되어서 오히려 더 즐겁다고 말하며, 엔지니어 생산성이 200% 향상되었다고 강조했습니다.</p>
+  <ul class="key-points">
+  
+    <li>Boris는 11월부터 100% Claude Code로 코딩하며 매일 10-30개 PR을 작성 <a href="https://youtu.be/We7BZVKbCVw?t=7" target="_blank">▶ 0:07</a></li>
+  
+    <li>Claude Code가 GitHub 전체 커밋의 4%를 차지하며 연말 20% 예상 <a href="https://youtu.be/We7BZVKbCVw?t=355" target="_blank">▶ 5:55</a></li>
+  
+    <li>엔지니어 생산성이 200% 향상되었다는 놀라운 수치 공개 <a href="https://youtu.be/We7BZVKbCVw?t=19" target="_blank">▶ 0:19</a></li>
+  
+    <li>코딩이 'largely solved'된 문제라고 선언 <a href="https://youtu.be/We7BZVKbCVw?t=24" target="_blank">▶ 0:24</a></li>
+  
+  </ul>
+</div>
+
+<div class="section" id="section-2">
+  <h2>Cursor를 떠나 Anthropic으로 돌아온 이유 - 미션의 중요성
+    <a href="https://youtu.be/We7BZVKbCVw?t=420" target="_blank">▶ 7:00</a>
+  </h2>
+  
+  <img class="section-img" src="images/section_02.webp" alt="Boris가 Anthropic으로 돌아온 이유에 대해 설명하는 장면" loading="lazy">
+  <p class="section-caption">Boris가 Anthropic으로 돌아온 이유에 대해 설명하는 장면</p>
+  
+  <p>Boris는 6개월 전 Anthropic을 떠나 Cursor에 합류했다가 2주 만에 다시 돌아온 특이한 경험을 공유했습니다. Cursor 팀을 높게 평가하며 그들이 AI 코딩의 미래를 일찍 내다봤다고 인정했지만, Anthropic의 안전성 중심 미션이 개인적으로 필수적이라는 점을 깨달았습니다. Anthropic 구성원들에게 회사에 있는 이유를 묻면 항상 '안전성' 때문이라고 답한다며, 이러한 미션 중심적 문화가 자신에게 행복을 위한 필수 요소라고 설명했습니다.</p>
+  <ul class="key-points">
+  
+    <li>Cursor 팀을 높게 평가하며 AI 코딩 미래를 일찍 예견했다고 인정 <a href="https://youtu.be/We7BZVKbCVw?t=432" target="_blank">▶ 7:12</a></li>
+  
+    <li>Anthropic의 안전성 중심 미션이 개인적 행복의 필수 요소임을 깨달음 <a href="https://youtu.be/We7BZVKbCVw?t=502" target="_blank">▶ 8:22</a></li>
+  
+    <li>Anthropic 구성원 모두가 '안전성' 때문에 회사에 있다고 답한다고 설명 <a href="https://youtu.be/We7BZVKbCVw?t=509" target="_blank">▶ 8:29</a></li>
+  
+    <li>어떤 흥미로운 작업도 미션에 대한 대체물이 될 수 없다고 강조 <a href="https://youtu.be/We7BZVKbCVw?t=528" target="_blank">▶ 8:48</a></li>
+  
+  </ul>
+</div>
+
+<div class="section" id="section-3">
+  <h2>터미널에서 시작된 Claude Code의 놀라운 여정
+    <a href="https://youtu.be/We7BZVKbCVw?t=565" target="_blank">▶ 9:25</a>
+  </h2>
+  
+  <img class="section-img" src="images/section_03.webp" alt="Claude Code의 터미널 기반 개발 배경을 설명하며 웃는 모습" loading="lazy">
+  <p class="section-caption">Claude Code의 터미널 기반 개발 배경을 설명하며 웃는 모습</p>
+  
+  <p>Claude Code는 원래 작은 해킹 프로젝트로 시작되었으며, 처음 내부 발표 시 단 2개의 '좋아요'만 받았습니다. Boris는 터미널 기반으로 구축한 이유를 단순히 혼자 작업하기에 가장 쉬운 방법이었기 때문이라고 설명했습니다. 모델이 빠르게 개선되고 있어 다른 형태로는 따라잡기 어려웠던 상황에서 터미널이 유일한 해결책이었다고 회고했습니다. 2월 외부 출시 후 즉시 큰 성공을 거두지는 못했지만, 점차 사용자들이 이해하면서 성장하기 시작했습니다.</p>
+  <ul class="key-points">
+  
+    <li>첫 내부 발표에서 단 2개의 '좋아요'만 받은 초라한 시작 <a href="https://youtu.be/We7BZVKbCVw?t=626" target="_blank">▶ 10:26</a></li>
+  
+    <li>터미널 기반 선택은 혼자 작업하기 가장 쉬운 방법이었기 때문 <a href="https://youtu.be/We7BZVKbCVw?t=649" target="_blank">▶ 10:49</a></li>
+  
+    <li>모델 개선 속도를 따라잡을 수 있는 유일한 형태였던 터미널 <a href="https://youtu.be/We7BZVKbCVw?t=668" target="_blank">▶ 11:08</a></li>
+  
+    <li>2월 출시 후 즉시 성공하지 못했지만 점진적으로 이해받기 시작 <a href="https://youtu.be/We7BZVKbCVw?t=723" target="_blank">▶ 12:03</a></li>
+  
+  </ul>
+</div>
+
+<div class="section" id="section-4">
+  <h2>지수적 성장과 사용자 피드백 중심의 제품 개발
+    <a href="https://youtu.be/We7BZVKbCVw?t=900" target="_blank">▶ 15:00</a>
+  </h2>
+  
+  <img class="section-img" src="images/section_04.webp" alt="Claude Code의 지수적 성장과 사용자 피드백에 대해 설명" loading="lazy">
+  <p class="section-caption">Claude Code의 지수적 성장과 사용자 피드백에 대해 설명</p>
+  
+  <p>Claude Code는 여러 번의 변곡점을 거쳐 지수적 성장을 경험했습니다. 특히 Opus 4 출시와 함께 큰 전환점을 맞았으며, 11월 또 다른 급성장을 보였습니다. Boris는 성장률이 계속 가속화되고 있다고 강조하며, 지난 한 달간 일일 활성 사용자가 두 배로 증가했다고 밝혔습니다. 사용자 피드백이 제품 개발의 핵심 동력이며, 피드백에 대한 빠른 대응(몇 분 내)이 더 많은 피드백을 유도하는 선순환 구조를 만들었다고 설명했습니다. 현재는 iOS, Android, 데스크톱 앱, 웹, IDE 확장프로그램, Slack, GitHub 등 다양한 플랫폼에서 사용 가능합니다.</p>
+  <ul class="key-points">
+  
+    <li>성장률이 계속 가속화되며 지난 한 달간 DAU가 두 배 증가 <a href="https://youtu.be/We7BZVKbCVw?t=1035" target="_blank">▶ 17:15</a></li>
+  
+    <li>사용자 피드백에 대한 몇 분 내 신속한 대응이 핵심 전략 <a href="https://youtu.be/We7BZVKbCVw?t=1194" target="_blank">▶ 19:54</a></li>
+  
+    <li>피드백 선순환 구조: 빠른 대응 → 더 많은 피드백 → 제품 개선 <a href="https://youtu.be/We7BZVKbCVw?t=1199" target="_blank">▶ 19:59</a></li>
+  
+    <li>현재 다양한 플랫폼(모바일, 데스크톱, 웹, IDE 등)에서 서비스 제공 <a href="https://youtu.be/We7BZVKbCVw?t=763" target="_blank">▶ 12:43</a></li>
+  
+  </ul>
+</div>
+
+<div class="section" id="section-5">
+  <h2>AI가 아이디어를 제안하고 장기간 자율 실행하는 시대로
+    <a href="https://youtu.be/We7BZVKbCVw?t=1200" target="_blank">▶ 20:00</a>
+  </h2>
+  
+  <img class="section-img" src="images/section_05.webp" alt="AI가 아이디어를 제안하는 새로운 단계에 대해 설명" loading="lazy">
+  <p class="section-caption">AI가 아이디어를 제안하는 새로운 단계에 대해 설명</p>
+  
+  <p>Boris는 코딩이 이미 해결된 문제라고 선언하며, 다음 단계로 Claude가 피드백과 버그 리포트를 분석해 직접 아이디어를 제안하기 시작했다고 설명했습니다. 이는 동료처럼 행동하는 AI의 등장을 의미합니다. 코딩을 넘어 일반적인 업무로 확장되고 있으며, Boris는 Co-work를 사용해 주차 위반 벌금 납부, 프로젝트 관리, 이메일 응답 등을 자동화하고 있습니다. AI가 단순히 대화하는 것이 아닌 실제로 도구를 사용하고 행동하는 '에이전트'로 발전하고 있다고 강조했습니다.</p>
+  <ul class="key-points">
+  
+    <li>코딩은 이미 'largely solved'된 문제라고 선언 <a href="https://youtu.be/We7BZVKbCVw?t=1302" target="_blank">▶ 21:42</a></li>
+  
+    <li>Claude가 피드백 분석해서 직접 버그 수정과 기능 아이디어 제안 <a href="https://youtu.be/We7BZVKbCVw?t=1278" target="_blank">▶ 21:18</a></li>
+  
+    <li>주차 위반 벌금, 프로젝트 관리, 이메일 등 일반 업무 자동화 <a href="https://youtu.be/We7BZVKbCVw?t=1326" target="_blank">▶ 22:06</a></li>
+  
+    <li>대화형 AI에서 도구를 사용하고 행동하는 '에이전트'로 진화 <a href="https://youtu.be/We7BZVKbCVw?t=1414" target="_blank">▶ 23:34</a></li>
+  
+  </ul>
+</div>
+
+<div class="section" id="section-6">
+  <h2>프로덕트 매니저들이 걱정해야 할 이유 - 역할 변화의 시대
+    <a href="https://youtu.be/We7BZVKbCVw?t=1500" target="_blank">▶ 25:00</a>
+  </h2>
+  
+  <img class="section-img" src="images/section_06.webp" alt="프로덕트 매니저들이 주목해야 할 변화에 대한 대화" loading="lazy">
+  <p class="section-caption">프로덕트 매니저들이 주목해야 할 변화에 대한 대화</p>
+  
+  <p>Boris는 컴퓨터를 사용하는 모든 업무가 AI의 영향을 받을 것이라고 예측했습니다. 프로덕트 매니저, 디자이너, 데이터 사이언티스트 등 엔지니어링 인접 직무들이 다음 타겟이 될 것이며, Co-work가 이러한 비기술직 사람들이 에이전트를 처음 경험하는 창구 역할을 할 것이라고 설명했습니다. 1년 전 엔지니어들도 에이전트가 무엇인지 몰랐지만 이제는 일상이 되었듯이, 비기술직에서도 같은 변화가 일어날 것으로 전망했습니다. 이러한 변화를 사회적으로 어떻게 대처할지는 업계와 사회가 함께 해결해야 할 과제라고 강조했습니다.</p>
+  <ul class="key-points">
+  
+    <li>컴퓨터를 사용하는 모든 직무가 AI 영향권에 포함될 것 <a href="https://youtu.be/We7BZVKbCVw?t=1636" target="_blank">▶ 27:16</a></li>
+  
+    <li>PM, 디자이너, 데이터 사이언티스트 등이 다음 타겟 <a href="https://youtu.be/We7BZVKbCVw?t=1608" target="_blank">▶ 26:48</a></li>
+  
+    <li>1년 전 엔지니어들도 에이전트를 몰랐지만 이제는 일상이 됨 <a href="https://youtu.be/We7BZVKbCVw?t=1678" target="_blank">▶ 27:58</a></li>
+  
+    <li>사회적 대응 방안 마련이 업계와 사회의 공동 과제 <a href="https://youtu.be/We7BZVKbCVw?t=1757" target="_blank">▶ 29:17</a></li>
+  
+  </ul>
+</div>
+
+<div class="section" id="section-7">
+  <h2>일자리 변화와 새로운 직무의 등장
+    <a href="https://youtu.be/We7BZVKbCVw?t=1800" target="_blank">▶ 30:00</a>
+  </h2>
+  
+  <img class="section-img" src="images/section_07.webp" alt="AI가 가져올 일자리 변화와 긍정적 전망에 대해 설명" loading="lazy">
+  <p class="section-caption">AI가 가져올 일자리 변화와 긍정적 전망에 대해 설명</p>
+  
+  <p>Boris는 Anthropic에서 채용을 지속하고 있으며, AI 도구 덕분에 업무를 더 즐기게 되었다고 말했습니다. 70%의 엔지니어와 PM이 AI 도입 후 업무를 더 즐긴다는 설문조사 결과를 언급하며, AI가 세부사항 처리에서 해방시켜 본질적인 업무에 집중할 수 있게 해준다고 설명했습니다. 인쇄술 발명과 비교하며, AI가 민주화 도구로서 모든 사람이 프로그래밍할 수 있는 세상을 만들 것이라고 전망했습니다. 단기적으로는 혼란과 고통이 있겠지만, 장기적으로는 긍정적인 변화를 가져올 것이라고 낙관했습니다.</p>
+  <ul class="key-points">
+  
+    <li>70%의 엔지니어와 PM이 AI 도입 후 업무를 더 즐긴다는 설문 결과 <a href="https://youtu.be/We7BZVKbCVw?t=1897" target="_blank">▶ 31:37</a></li>
+  
+    <li>인쇄술과 비교하며 AI의 민주화 효과 강조 <a href="https://youtu.be/We7BZVKbCVw?t=2027" target="_blank">▶ 33:47</a></li>
+  
+    <li>모든 사람이 프로그래밍할 수 있는 미래 세상 전망 <a href="https://youtu.be/We7BZVKbCVw?t=2023" target="_blank">▶ 33:43</a></li>
+  
+    <li>단기적 혼란은 있지만 장기적으론 긍정적 변화 예상 <a href="https://youtu.be/We7BZVKbCVw?t=2034" target="_blank">▶ 33:54</a></li>
+  
+  </ul>
+</div>
+
+<div class="section" id="section-8">
+  <h2>AI 제품 구축을 위한 핵심 원칙들
+    <a href="https://youtu.be/We7BZVKbCVw?t=2100" target="_blank">▶ 35:00</a>
+  </h2>
+  
+  <img class="section-img" src="images/section_08.webp" alt="AI 제품 구축을 위한 핵심 원칙들에 대한 대화" loading="lazy">
+  <p class="section-caption">AI 제품 구축을 위한 핵심 원칙들에 대한 대화</p>
+  
+  <p>Boris는 팀에 무제한 토큰을 제공하는 것이 혁신의 핵심이라고 강조했습니다. 비용 최적화는 아이디어가 검증된 후에 해야 하며, 초기에는 자유로운 실험을 허용해야 한다고 설명했습니다. 일부 엔지니어는 월 수십만 달러 상당의 토큰을 사용하지만, 이는 급여 대비 여전히 합리적인 수준이라고 판단했습니다. 모델을 상자에 가두지 말고 도구를 제공해 스스로 판단하게 하는 것이 좋으며, 6개월 후 모델을 위해 구축하는 것이 현재 모델에 맞춰 구축하는 것보다 효과적이라고 조언했습니다.</p>
+  <ul class="key-points">
+  
+    <li>팀에게 무제한 토큰 제공이 혁신의 핵심 전략 <a href="https://youtu.be/We7BZVKbCVw?t=2175" target="_blank">▶ 36:15</a></li>
+  
+    <li>일부 엔지니어가 월 수십만 달러 상당 토큰 사용 <a href="https://youtu.be/We7BZVKbCVw?t=2271" target="_blank">▶ 37:51</a></li>
+  
+    <li>모델을 제한하지 말고 도구 제공해서 자율 판단하게 해야 <a href="https://youtu.be/We7BZVKbCVw?t=2346" target="_blank">▶ 39:06</a></li>
+  
+    <li>현재가 아닌 6개월 후 모델을 위해 구축하라는 조언 <a href="https://youtu.be/We7BZVKbCVw?t=2356" target="_blank">▶ 39:16</a></li>
+  
+  </ul>
+</div>
+
+<div class="section" id="section-9">
+  <h2>Claude Code 최적 활용법과 실전 팁
+    <a href="https://youtu.be/We7BZVKbCVw?t=2400" target="_blank">▶ 40:00</a>
+  </h2>
+  
+  <img class="section-img" src="images/section_09.webp" alt="Claude Code 최적 활용법과 실전 팁을 공유하는 장면" loading="lazy">
+  <p class="section-caption">Claude Code 최적 활용법과 실전 팁을 공유하는 장면</p>
+  
+  <p>Boris는 Claude Code 사용을 위한 구체적인 팁들을 제공했습니다. 가장 강력한 모델인 Opus 4.6를 최대 노력 모드로 사용하고, 플랜 모드로 시작해 계획을 세운 후 실행하는 것을 추천했습니다. 플랜 모드는 단순히 "아직 코드를 작성하지 마세요"라는 한 문장을 프롬프트에 추가하는 것일 뿐이라고 설명했습니다. 다양한 인터페이스(터미널, 데스크톱 앱, 모바일 앱, 웹 등)를 시도해보고 자신에게 맞는 것을 찾으라고 조언했으며, 모든 플랫폼에서 동일한 Claude 에이전트가 작동한다고 강조했습니다.</p>
+  <ul class="key-points">
+  
+    <li>가장 강력한 Opus 4.6 모델을 최대 노력 모드로 사용 권장 <a href="https://youtu.be/We7BZVKbCVw?t=2482" target="_blank">▶ 41:22</a></li>
+  
+    <li>플랜 모드는 "코드 작성하지 마세요" 한 문장 추가하는 간단한 기능 <a href="https://youtu.be/We7BZVKbCVw?t=2545" target="_blank">▶ 42:25</a></li>
+  
+    <li>계획 수립 후 자동 실행하면 거의 항상 한 번에 성공 <a href="https://youtu.be/We7BZVKbCVw?t=2578" target="_blank">▶ 42:58</a></li>
+  
+    <li>모든 플랫폼에서 동일한 Claude 에이전트가 작동 <a href="https://youtu.be/We7BZVKbCVw?t=2675" target="_blank">▶ 44:35</a></li>
+  
+  </ul>
+</div>
+
+<div class="section" id="section-10">
+  <h2>Anthropic의 안전성 접근법과 미래 비전
+    <a href="https://youtu.be/We7BZVKbCVw?t=2700" target="_blank">▶ 45:00</a>
+  </h2>
+  
+  <img class="section-img" src="images/section_10.webp" alt="AI 직무 만족도 설문조사 결과를 보여주는 화면" loading="lazy">
+  <p class="section-caption">AI 직무 만족도 설문조사 결과를 보여주는 화면</p>
+  
+  <p>Boris는 Anthropic의 3단계 안전성 접근법을 설명했습니다. 첫 번째는 모델 내부의 뉴런 활동을 관찰하는 기계적 해석가능성, 두 번째는 실험실 환경에서의 합성적 상황 테스트, 세 번째는 실제 환경에서의 행동 관찰입니다. Claude Code를 4-5개월간 내부에서 먼저 테스트한 후 외부에 출시했으며, 이는 최초의 대규모 에이전트였기 때문에 신중한 접근이 필요했다고 설명했습니다. 오픈소스 샌드박스를 공개해 다른 회사들도 안전한 에이전트 개발을 할 수 있도록 돕는 'race to the top' 전략을 추진하고 있다고 밝혔습니다.</p>
+  <ul class="key-points">
+  
+    <li>3단계 안전성 접근법: 뉴런 관찰, 실험실 테스트, 실제 환경 관찰 <a href="https://youtu.be/We7BZVKbCVw?t=2842" target="_blank">▶ 47:22</a></li>
+  
+    <li>Claude Code를 4-5개월간 내부 테스트 후 출시 <a href="https://youtu.be/We7BZVKbCVw?t=2935" target="_blank">▶ 48:55</a></li>
+  
+    <li>최초의 대규모 코딩 에이전트로서 신중한 접근 필요 <a href="https://youtu.be/We7BZVKbCVw?t=2947" target="_blank">▶ 49:07</a></li>
+  
+    <li>오픈소스 샌드박스로 업계 전체의 안전한 개발 유도 <a href="https://youtu.be/We7BZVKbCVw?t=2982" target="_blank">▶ 49:42</a></li>
+  
+  </ul>
+</div>
+
+<div class="section" id="section-11">
+  <h2>Co-work의 10일 개발 신화와 제품 철학
+    <a href="https://youtu.be/We7BZVKbCVw?t=3000" target="_blank">▶ 50:00</a>
+  </h2>
+  
+  <img class="section-img" src="images/section_11.webp" alt="Co-work 10일 개발 경험과 제품 철학에 대한 대화" loading="lazy">
+  <p class="section-caption">Co-work 10일 개발 경험과 제품 철학에 대한 대화</p>
+  
+  <p>Co-work는 놀랍게도 단 10일 만에 개발되었으며, 이는 Claude Code를 사용해서 가능했던 일이라고 Boris가 설명했습니다. 사용자들이 Claude Code를 토마토 재배, 유전체 분석, 결혼 사진 복구, MRI 분석 등 비기술적 용도로 사용하는 것을 보고 latent demand(잠재 수요)를 발견했다고 설명했습니다. Co-work는 Claude Code를 데스크톱 앱에 넣은 것과 본질적으로 동일하며, 정교한 보안 시스템과 가드레일을 포함해 비기술자도 안전하게 사용할 수 있도록 설계되었습니다. 일찍 출시해서 사용자 피드백을 받는 것이 제품과 안전성 학습 모두에 필수적이라고 강조했습니다.</p>
+  <ul class="key-points">
+  
+    <li>Co-work가 단 10일 만에 Claude Code로 개발됨 <a href="https://youtu.be/We7BZVKbCVw?t=3203" target="_blank">▶ 53:23</a></li>
+  
+    <li>사용자들의 비기술적 용도 사용에서 잠재 수요 발견 <a href="https://youtu.be/We7BZVKbCVw?t=3167" target="_blank">▶ 52:47</a></li>
+  
+    <li>정교한 보안 시스템과 가상머신 포함한 안전 설계 <a href="https://youtu.be/We7BZVKbCVw?t=3214" target="_blank">▶ 53:34</a></li>
+  
+    <li>조기 출시를 통한 사용자 피드백이 제품과 안전성 학습에 필수 <a href="https://youtu.be/We7BZVKbCVw?t=3276" target="_blank">▶ 54:36</a></li>
+  
+  </ul>
+</div>
+
+<div class="section" id="section-12">
+  <h2>Ukraine 출신 동지애와 Post-AGI 꿈 - 미소 만들기
+    <a href="https://youtu.be/We7BZVKbCVw?t=3600" target="_blank">▶ 1:00:00</a>
+  </h2>
+  
+  <img class="section-img" src="images/section_12.webp" alt="우크라이나 출신 동지애를 나누며 웃는 두 사람" loading="lazy">
+  <p class="section-caption">우크라이나 출신 동지애를 나누며 웃는 두 사람</p>
+  
+  <p>두 사람이 모두 우크라이나 오데사 출신임을 발견하는 감동적인 순간이 있었습니다. Boris는 할아버지가 소비에트 연방 최초의 프로그래머 중 한 명이었으며 펀치카드로 프로그래밍했다는 가족사를 공유했습니다. AGI 이후 계획에 대한 질문에 Boris는 일본 시골에서 살며 미소를 만들었던 경험을 회상했습니다. 미소는 몇 달에서 몇 년이 걸리는 장기적 사고를 요구하며, 이는 엔지니어링과는 완전히 다른 관점을 제공한다고 설명했습니다. 이웃들과 절임류를 교환하며 관계를 맺고, 계절에 따른 시간 흐름을 느끼며 살았던 경험이 인상적이었다고 회상했습니다.</p>
+  <ul class="key-points">
+  
+    <li>두 사람 모두 우크라이나 오데사 출신이라는 놀라운 발견 <a href="https://youtu.be/We7BZVKbCVw?t=3750" target="_blank">▶ 1:02:30</a></li>
+  
+    <li>할아버지가 소비에트 연방 최초 프로그래머 중 한 명 <a href="https://youtu.be/We7BZVKbCVw?t=3708" target="_blank">▶ 1:01:48</a></li>
+  
+    <li>일본 시골에서 미소 만들며 장기적 사고 학습 <a href="https://youtu.be/We7BZVKbCVw?t=4203" target="_blank">▶ 1:10:03</a></li>
+  
+    <li>계절과 시간의 흐름을 느끼며 살았던 완전히 다른 삶의 속도 <a href="https://youtu.be/We7BZVKbCVw?t=4324" target="_blank">▶ 1:12:04</a></li>
+  
+  </ul>
+</div>
+
+<div class="section" id="section-13">
+  <h2>라이트닝 라운드 - 책 추천부터 인생 철학까지
+    <a href="https://youtu.be/We7BZVKbCVw?t=4680" target="_blank">▶ 1:18:00</a>
+  </h2>
+  
+  <img class="section-img" src="images/section_13.webp" alt="라이트닝 라운드에서 개인적 철학을 나누는 대화" loading="lazy">
+  <p class="section-caption">라이트닝 라운드에서 개인적 철학을 나누는 대화</p>
+  
+  <p>Boris는 라이트닝 라운드에서 다양한 개인적 취향과 철학을 공유했습니다. 기술서로는 '함수형 프로그래밍 in 스칼라'를, SF 소설로는 찰스 스트로스의 '가속도'와 류츠신의 '유랑지구'를 추천했습니다. 최근 제품으로는 자신이 만든 Co-work와 '획득(Acquired)' 팟캐스트를 언급했으며, 인생 모토로는 '상식 사용하기'를 꼽았습니다. 많은 업무 실패가 상식을 사용하지 않아서 발생한다며, 프로세스를 맹목적으로 따르지 말고 일차 원리부터 생각하라고 조언했습니다. Twitter를 시작한 계기는 유럽 여행 중 심심해서였으며, 사용자 버그 리포트에 몇 분 내로 대응하는 속도에 사람들이 놀란다고 설명했습니다.</p>
+  <ul class="key-points">
+  
+    <li>'함수형 프로그래밍 in 스칼라'를 최고의 기술서로 추천 <a href="https://youtu.be/We7BZVKbCVw?t=4693" target="_blank">▶ 1:18:13</a></li>
+  
+    <li>SF 소설 '가속도'와 '유랑지구'가 현재 시점을 잘 포착한다고 평가 <a href="https://youtu.be/We7BZVKbCVw?t=4725" target="_blank">▶ 1:18:45</a></li>
+  
+    <li>인생 모토는 '상식 사용하기' - 대부분의 실패가 상식 부족에서 기인 <a href="https://youtu.be/We7BZVKbCVw?t=4796" target="_blank">▶ 1:19:56</a></li>
+  
+    <li>유럽 여행 중 심심해서 Twitter를 시작하게 된 계기 설명 <a href="https://youtu.be/We7BZVKbCVw?t=4826" target="_blank">▶ 1:20:26</a></li>
+  
+  </ul>
+</div>
+
+
+<div class="tags">
+  <span class="tag">Claude Code</span><span class="tag">AI 코딩</span><span class="tag">Anthropic</span><span class="tag">소프트웨어 엔지니어링</span><span class="tag">에이전트</span><span class="tag">Co-work</span><span class="tag">AI 안전성</span><span class="tag">프로그래밍 자동화</span><span class="tag">AGI</span><span class="tag">개발자 생산성</span>
+</div>
+
+</div>
+</body>
+</html>
